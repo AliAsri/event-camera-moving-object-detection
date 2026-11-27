@@ -1,2 +1,2 @@
-# Count notebooks as documentation so the language bar reflects the Python source code
-*.ipynb linguist-documentation
+# Exclude notebooks from language statistics so the main language reflects the Python source code
+*.ipynb linguist-vendored linguist-detectable=false
