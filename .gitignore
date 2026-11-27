@@ -1,0 +1,18 @@
+# Data and model weights (not redistributed)
+/data/
+*.h5
+*.hdf5
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.zip
+
+# Environments and caches
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.ipynb_checkpoints/
+.env

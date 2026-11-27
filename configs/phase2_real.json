@@ -1,0 +1,18 @@
+{
+  "sequence": "zurich_city_04_e",
+  "source_status": "DSEC_OFFICIAL_REAL_DATA",
+  "disparity_timestamp_index": 67,
+  "windows_us": [5000, 10000, 20000],
+  "preview_window_us": 10000,
+  "image_height": 480,
+  "image_width": 640,
+  "c_max": 5.0,
+  "c_max_status": "PROVISIONAL_NOT_ESTIMATED_FROM_REAL_TRAIN",
+  "tau_us": 10000.0,
+  "window_convention": "[start_us,end_us)",
+  "clock": "global_integer_microseconds",
+  "rasterization": "reject_out_of_bounds_then_floor_coordinate_plus_0.5",
+  "seed": 42,
+  "random_operations": false,
+  "checkpoint_2": "AWAITING_STUDENT_VALIDATION"
+}

@@ -1,0 +1,15 @@
+{
+  "source_status": "REGISTRATION_PROTOCOL_FIXED_AFTER_PROTOTYPE_BEFORE_16_SEQUENCE_CHECK",
+  "anchors": ["first", "middle", "last"],
+  "neighbour_image_indices": [-1, 0, 1],
+  "sift_ratio": 0.7,
+  "ransac_threshold_px": 1.5,
+  "minimum_inliers": 50,
+  "minimum_inlier_fraction": 0.8,
+  "maximum_fitted_median_error_px": 0.25,
+  "maximum_best_to_next_rmse_ratio": 0.55,
+  "maximum_calibrated_rectified_median_error_px": 0.75,
+  "minimum_raw_minus_rectified_median_error_px": 1.0,
+  "seed": 42,
+  "note": "Image-registration checks only; not moving-object detection tuning or test-set performance evaluation."
+}

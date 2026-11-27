@@ -1,0 +1,61 @@
+{
+  "audit_date_local": "2026-11-04",
+  "timezone": "Africa/Casablanca",
+  "scope": "DOCUMENT_CONSISTENCY_ONLY",
+  "overall_status": "PASS",
+  "checks": [
+    {
+      "check": "environment_json",
+      "status": "PASS",
+      "details": "JSON parsable; date locale et absence de téléchargement enregistrées."
+    },
+    {
+      "check": "matrix_csv_schema",
+      "status": "PASS",
+      "details": "4 lignes, 30 colonnes, champs requis présents et non vides."
+    },
+    {
+      "check": "displayed_archive_sums",
+      "status": "PASS",
+      "details": "Sommes de tailles affichées : 506, 563 et 1920 MB, hors calibration/timestamps/extraction."
+    },
+    {
+      "check": "local_data_states",
+      "status": "PASS",
+      "details": "Les quatre candidats sont absents localement."
+    },
+    {
+      "check": "checkpoint_states",
+      "status": "PASS",
+      "details": "Checkpoints 1/2/3 toujours non validés."
+    },
+    {
+      "check": "phase_states",
+      "status": "PASS",
+      "details": "Audit documentaire terminé ; phases 2 à 5 TODO."
+    },
+    {
+      "check": "markdown_local_links",
+      "status": "PASS",
+      "details": "Tous les liens Markdown locaux existent."
+    },
+    {
+      "check": "markdown_table_columns",
+      "status": "PASS",
+      "details": "Nombre de colonnes cohérent dans chaque tableau Markdown."
+    },
+    {
+      "check": "no_raw_data_or_weights",
+      "status": "PASS",
+      "details": "Aucune archive, donnée brute ni poids dans la racine technique."
+    },
+    {
+      "check": "utf8_content",
+      "status": "PASS",
+      "details": "Textes UTF-8 lisibles, sans caractère de remplacement ni NUL."
+    }
+  ],
+  "algorithm_tests": "NOT_RUN",
+  "real_dataset_validation": "NOT_RUN",
+  "note": "Ces contrôles ne valident ni les fichiers distants, ni les droits MOD, ni un algorithme."
+}

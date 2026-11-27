@@ -1,0 +1,108 @@
+{
+  "status": "FROZEN_ON_VALIDATION",
+  "dataset": "DSEC-MOD",
+  "seed": 42,
+  "manifest": "data/derived/dsec_mod/manifest.json",
+  "source_manifest_sha256": "6ee43f14d726dda6257102e95d937a26437f9c3a3a017f1f713176441ede7399",
+  "data_root": "D:/datasets",
+  "test_sequences": [
+    "zurich_city_09_b",
+    "zurich_city_13_a",
+    "zurich_city_13_b",
+    "zurich_city_14_b",
+    "zurich_city_14_c"
+  ],
+  "expected_test_counts": {
+    "zurich_city_09_b": 365,
+    "zurich_city_13_a": 377,
+    "zurich_city_13_b": 313,
+    "zurich_city_14_b": 575,
+    "zurich_city_14_c": 1189
+  },
+  "expected_test_examples": 2819,
+  "test_sample_identity_sha256": "c733e5e3500765b3b0ff0738a5ad1a48cf4456702bfe1f149fff59943255eeca",
+  "test_file_manifest_sha256": "e2144f1cf86ad20ddc992e49e918df5f9826675d2aeace750e07198571336a96",
+  "image_size": [
+    480,
+    640
+  ],
+  "event_representation": {
+    "c_max": 12.0,
+    "window_us": 10000,
+    "tau_us": 10000.0
+  },
+  "evaluation": {
+    "iou_threshold": 0.5,
+    "ap_score_threshold": 0.001,
+    "area_thresholds": [
+      253.0,
+      918.0
+    ],
+    "operational_matching": "deterministic_greedy_descending_IoU",
+    "AP50": "pycocotools_COCOeval",
+    "max_detections_per_image_for_AP": 100,
+    "recall_points_for_AP": 101
+  },
+  "baseline": {
+    "min_count": 3,
+    "min_area": 40,
+    "morph_kernel": 0,
+    "score_threshold": 0.9
+  },
+  "detectors": [
+    {
+      "model": "ssdlite320",
+      "run": "ssdlite_seed42_lr0p005_trial01",
+      "archive_file": "outputs-20261110T162440Z-1-001.zip",
+      "archive_sha256": "08c12074090e3b2ff7c82883609285c7ec668ee77abdf8a99fbe8d70b51fc486",
+      "member": "outputs/ssdlite_seed42_lr0p005_trial01/best.pt",
+      "checkpoint_sha256": "ab101a1150261ddeff15267f9e0c0778fffcac9f53b37c24343448eb29787d8f",
+      "epoch": 5,
+      "learning_rate": 0.005,
+      "score_threshold": 0.2,
+      "colab_validation_AP50": 0.06307209361299551
+    },
+    {
+      "model": "fasterrcnn_mobilenet_v3_large_fpn",
+      "run": "fasterrcnn_seed42_lr0p001_trial02",
+      "archive_file": "fasterrcnn_seed42_lr0p001_trial02-20261112T154545Z-1-001.zip",
+      "archive_sha256": "f7d499e56e258e19fb29958d0d21eecd270434df61dd6c2715d216a1a19a9f0f",
+      "member": "fasterrcnn_seed42_lr0p001_trial02/best.pt",
+      "checkpoint_sha256": "95dc439c2bdd5698d2f4408b766bea43195d282e122cf1b68ba0a405950256f7",
+      "epoch": 5,
+      "learning_rate": 0.001,
+      "score_threshold": 0.5,
+      "colab_validation_AP50": 0.20121754816895848
+    }
+  ],
+  "selection": {
+    "fit_split": "validation",
+    "sequence": "zurich_city_00_a",
+    "examples": 937,
+    "learning_rate_criterion": "maximum validation AP50 from two five-epoch runs per model",
+    "operating_score_grid": [
+      0.001,
+      0.01,
+      0.025,
+      0.05,
+      0.1,
+      0.2,
+      0.35,
+      0.5,
+      0.65,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      0.99
+    ],
+    "operating_criterion": "maximum validation F1, then higher score threshold",
+    "area_bins_fitted_on": "train",
+    "validation_evidence": "results/reports/phase4_validation_comparison.json",
+    "validation_evidence_sha256": "7d8d2ffcf4a376ae717ff89bffdd8661891f23b108658a6421202f14ec6a936a"
+  },
+  "test_sample_binding_sha256": "96ca89dbcb1a54f92a49ac377d72b0c12d067834bf9ae274de71c1ef490828d2",
+  "frozen_client_date": "2026-11-12",
+  "frozen_utc": "2026-11-12T18:44:08.571667+00:00"
+}

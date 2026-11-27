@@ -1,0 +1,12 @@
+﻿essai,description,entree,seuil_score,precision_pct,rappel_pct,F1_pct,AP50_pct,AP50_petits_pct,AP50_moyens_pct,AP50_grands_pct,TP_petits_moyens_grands,split
+faster_reference,Faster R-CNN 480×640 · seed 42,480x640,0.5,49.69,19.81,28.33,18.88,0.37,16.92,55.71,3/162/484,validation (937 images)
+faster_small_anchors,Faster R-CNN 480×640 · petites ancres,480x640,0.5,69.51,17.67,28.18,21.04,0.13,17.72,61.79,0/77/502,validation (937 images)
+faster_seed7,Faster R-CNN 480×640 · seed 7,480x640,0.5,52.00,14.26,22.38,15.80,0.37,8.15,51.77,2/66/399,validation (937 images)
+faster_seed123,Faster R-CNN 480×640 · seed 123,480x640,0.5,64.12,15.87,25.45,17.68,0.19,14.93,53.23,0/101/419,validation (937 images)
+faster_resolution320,Faster R-CNN 320×320,320x320,0.5,31.47,7.05,11.52,7.67,0.07,0.63,29.96,0/1/230,validation (937 images)
+ssdlite320_lr0p005,SSDLite 320×320 (historique),320x320,0.2,13.72,10.84,12.11,6.31,0.37,0.51,30.92,11/41/303,validation (937 images)
+moyenne_3_seeds,"Faster R-CNN 480×640 · moyenne ± écart-type (seeds 7, 42, 123)",480x640,0.5,55.27 ± 7.75,16.65 ± 2.86,25.38 ± 2.98,17.45 ± 1.55,,,,,validation (937 images)
+ssdlite_reference,SSDLite 320×320 · seed 42,320x320,0.2,12.58,9.65,10.92,5.50,0.04,0.50,27.90,6/30/280,validation (937 images)
+ssdlite_seed7,SSDLite 320×320 · seed 7,320x320,0.2,10.49,10.47,10.48,5.82,0.03,0.42,30.59,12/37/294,validation (937 images)
+ssdlite_seed123,SSDLite 320×320 · seed 123,320x320,0.2,17.17,11.20,13.56,6.72,1.03,0.51,32.63,16/31/320,validation (937 images)
+ssdlite_moyenne_3_graines,"SSDLite 320×320 · moyenne ± écart-type (seeds 7, 42, 123)",320x320,0.2,13.41 ± 3.42,10.44 ± 0.78,11.65 ± 1.67,6.01 ± 0.63,,,,,validation (937 images)

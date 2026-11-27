@@ -1,0 +1,5 @@
+# Keep the runtime's compatible torch and torchvision pair.
+numpy
+h5py
+hdf5plugin==7.1.0
+pycocotools==2.0.11

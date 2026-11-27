@@ -1,0 +1,65 @@
+{
+  "checkpoint": 3,
+  "status": "APPROVED",
+  "checkpoint_prepared": true,
+  "approved_by": "student",
+  "approved_at": "2026-11-06",
+  "approval_statement": "Je valide les superpositions GT et le protocole du Checkpoint 3.",
+  "dataset_ready": true,
+  "dataset_available": true,
+  "raw_schema_inspected": true,
+  "event_clock_mapping_verified": true,
+  "coordinate_frame_verified": true,
+  "temporal_alignment_evidence_ref": "results/reports/dsec_mod_temporal_alignment.json",
+  "manifest_evidence_ref": "results/reports/dsec_mod_manifest_summary.json",
+  "real_preparation_evidence_ref": "results/reports/phase4_real_preparation.json",
+  "resource_plan_ref": "results/reports/phase4_resource_plan.json",
+  "resource_plan_scope": "CPU forward smoke and tensor-size estimates; Colab GPU measurements still required before authorizing training",
+  "model_configurations_verified": true,
+  "model_configuration_evidence_ref": "results/reports/phase4_pretrained_model_checks.json",
+  "split_verified": true,
+  "split_verification_scope": "Local training/testing directory inventory; 10 train, 1 validation, 5 test; official archive provenance not independently authenticated",
+  "local_data_root": "D:/datasets",
+  "local_inventory_ref": "results/reports/dsec_mod_local_inventory.json",
+  "usage_verification_status": "STUDENT_APPROVED_LOCAL_ACADEMIC_USE",
+  "formal_dataset_license": "NOT_IDENTIFIED_IN_PUBLIC_OR_LOCAL_SOURCES",
+  "local_academic_use_approval": {
+    "approved_by": "student",
+    "client_date": "2026-11-06",
+    "statement": "Je valide l’usage académique de la copie locale de DSEC-MOD.",
+    "scope": "Local copy at D:/datasets, academic preparation; no training authorized"
+  },
+  "usage_evidence_ref": "results/reports/dsec_mod_terms_audit.json",
+  "last_reviewed_client_date": "2026-11-06",
+  "normalization_fitted_on": "train",
+  "normalization_evidence_ref": "results/reports/dsec_mod_train_normalization.json",
+  "real_gt_overlays_prepared": true,
+  "real_gt_overlays_verified": true,
+  "data_license_resolved": true,
+  "training_enabled": false,
+  "training_authorization": {
+    "authorized_by": "student",
+    "client_date": "2026-11-06",
+    "scope": "First SSDLite trial: 5 epochs, lr=0.005, batch=2, seed=42, after a successful Colab GPU preflight",
+    "execution_owner": "student in Colab; no training launched by the local agent",
+    "gpu_preflight_required": true,
+    "second_trial": {
+      "authorized_by": "student",
+      "client_date": "2026-11-10",
+      "scope": "Separate SSDLite trial initialized from the cached ImageNet backbone after a successful Colab GPU preflight",
+      "settings": {"model": "ssdlite320", "learning_rate": 0.001, "epochs": 5, "batch_size": 2, "seed": 42}
+    },
+    "fasterrcnn_trials": {
+      "authorized_by": "student",
+      "client_date": "2026-11-10",
+      "scope": "Two separate Faster R-CNN MobileNetV3-FPN trials at native event-frame resolution after a successful Colab GPU preflight per trial",
+      "settings": [
+        {"model": "fasterrcnn_mobilenet_v3_large_fpn", "learning_rate": 0.005, "epochs": 5, "batch_size": 2, "seed": 42},
+        {"model": "fasterrcnn_mobilenet_v3_large_fpn", "learning_rate": 0.001, "epochs": 5, "batch_size": 2, "seed": 42}
+      ]
+    }
+  },
+  "blocking_items": [
+    "Colab GPU/runtime/data preflight must succeed before setting runtime training_enabled=true"
+  ]
+}

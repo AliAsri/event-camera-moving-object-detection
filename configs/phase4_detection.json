@@ -1,0 +1,151 @@
+{
+  "phase": 4,
+  "dataset": "DSEC-MOD",
+  "dataset_root": "D:/datasets",
+  "local_inventory_ref": "results/reports/dsec_mod_local_inventory.json",
+  "real_data_status": "PREPARED_FROM_LOCAL_STUDENT_APPROVED_COPY",
+  "raw_dataset_reader": "pfe_events.mod_data.ModFrameDataset",
+  "training_enabled": false,
+  "checkpoint_3": "APPROVED",
+  "seed": 42,
+  "image_size": [
+    480,
+    640
+  ],
+  "label_mapping": {
+    "0": "background",
+    "1": "moving_object"
+  },
+  "event_representation": {
+    "channels": [
+      "positive_count",
+      "negative_count",
+      "time_surface"
+    ],
+    "window_us": 10000,
+    "tau_us": 10000.0,
+    "c_max": 12.0,
+    "c_max_status": "FIXED_FROM_TRAIN_ONLY_30_PREDECLARED_WINDOWS",
+    "normalization": "min(count,c_max)/c_max, fixed across train/val/test",
+    "normalization_evidence_ref": "results/reports/dsec_mod_train_normalization.json"
+  },
+  "baseline": {
+    "name": "active_regions",
+    "min_count": 3,
+    "min_area": 20,
+    "morph_kernel": 0,
+    "parameters_status": "PROVISIONAL_VALIDATION_REQUIRED",
+    "score": "mean_raw_activity_in_bbox/(mean_raw_activity_in_bbox+1)"
+  },
+  "models": {
+    "ssdlite320": {
+      "role": "main",
+      "constructor": "ssdlite320_mobilenet_v3_large",
+      "num_classes": 2,
+      "planned_backbone_weights": "MobileNet_V3_Large_Weights.DEFAULT",
+      "planned_trainable_backbone_layers": 3,
+      "effective_resolution": [
+        320,
+        320
+      ],
+      "ap_score_threshold": 0.001
+    },
+    "fasterrcnn_mobilenet_v3_large_fpn": {
+      "role": "comparison_after_ssdlite",
+      "num_classes": 2,
+      "planned_backbone_weights": "MobileNet_V3_Large_Weights.DEFAULT",
+      "planned_trainable_backbone_layers": 3,
+      "min_size": 480,
+      "max_size": 640,
+      "effective_resolution": [
+        480,
+        640
+      ],
+      "ap_score_threshold": 0.001
+    }
+  },
+  "split": {
+    "status": "LOCAL_DIRECTORY_INVENTORY_VERIFIED_OFFICIAL_COUNTS_MATCH",
+    "provenance": "User-provided training/testing directories; no official archive checksum supplied",
+    "train_sequences": [
+      "zurich_city_00_b",
+      "zurich_city_01_c",
+      "zurich_city_01_d",
+      "zurich_city_01_e",
+      "zurich_city_04_b",
+      "zurich_city_04_c",
+      "zurich_city_04_d",
+      "zurich_city_04_e",
+      "zurich_city_04_f",
+      "zurich_city_09_e"
+    ],
+    "validation_sequences": [
+      "zurich_city_00_a"
+    ],
+    "validation_proposed": [
+      "zurich_city_00_a"
+    ],
+    "test_sequences": [
+      "zurich_city_09_b",
+      "zurich_city_13_a",
+      "zurich_city_13_b",
+      "zurich_city_14_b",
+      "zurich_city_14_c"
+    ],
+    "expected_counts": {
+      "train_after_validation": 10,
+      "validation": 1,
+      "official_test": 5
+    }
+  },
+  "planned_training": {
+    "status": "SSDLITE_AND_FASTER_RCNN_TRIALS_AUTHORIZED_AFTER_COLAB_GPU_PREFLIGHT",
+    "first_trial": {"model": "ssdlite320", "learning_rate": 0.005, "epochs": 5, "batch_size": 2, "seed": 42},
+    "second_trial": {"model": "ssdlite320", "learning_rate": 0.001, "epochs": 5, "batch_size": 2, "seed": 42},
+    "fasterrcnn_trials": [
+      {"model": "fasterrcnn_mobilenet_v3_large_fpn", "learning_rate": 0.005, "epochs": 5, "batch_size": 2, "seed": 42},
+      {"model": "fasterrcnn_mobilenet_v3_large_fpn", "learning_rate": 0.001, "epochs": 5, "batch_size": 2, "seed": 42}
+    ],
+    "epochs": 5,
+    "batch_size": 2,
+    "drop_last": true,
+    "optimizer": "SGD",
+    "momentum": 0.9,
+    "weight_decay": 0.0005,
+    "learning_rate_trials_each": [
+      0.005,
+      0.001
+    ],
+    "same_trial_budget_both_models": true,
+    "checkpoint_selection": "validation_AP50",
+    "augmentation": "none",
+    "test_use": "final_evaluation_only"
+  },
+  "evaluation": {
+    "iou_threshold": 0.5,
+    "operational_matching": "deterministic_greedy_descending_IoU",
+    "AP50": "pycocotools_COCOeval_score_order_matching",
+    "ap_score_threshold": 0.001,
+    "operational_score_threshold": null,
+    "operational_threshold_status": "SELECT_ON_VALIDATION_ONLY",
+    "box_size_bins": {
+      "train_area_tertiles_px2": [
+        253.0,
+        918.0
+      ],
+      "provenance_ref": "results/reports/dsec_mod_train_area_bins.json"
+    }
+  },
+  "synthetic_smoke": {
+    "source_status": "SYNTHETIC_TEST_ONLY",
+    "c_max": 5.0,
+    "operational_score_threshold": 0.0,
+    "weights": null,
+    "weights_backbone": null,
+    "optimizer_updates": 0,
+    "backward_calls": 0,
+    "note": "Offline torchvision architecture can differ from the future pretrained-backbone configuration."
+  },
+  "manifest": "data/derived/dsec_mod/manifest.json",
+  "temporal_alignment_ref": "results/reports/dsec_mod_temporal_alignment.json"
+}

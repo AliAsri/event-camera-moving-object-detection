@@ -1,0 +1,10 @@
+# Keep Colab's NumPy and OpenCV versions; no torch/torchvision pinning.
+numpy
+h5py
+matplotlib
+hdf5plugin==7.1.0
+pytest==9.2.0
+# Use Colab's cv2; notebooks install headless OpenCV only if import fails.
+PyYAML==6.0.3
+# Keep Colab's compatible torch/torchvision pair; no model/backbone weights here.
+pycocotools==2.0.11

@@ -1,0 +1,54 @@
+{
+  "audit_date_local": "2026-11-04",
+  "timezone": "Africa/Casablanca",
+  "scope": "PHASE_1_ENVIRONMENT_PROBES_ONLY",
+  "project_root": "pfe_prompts",
+  "git_hash": "not_available",
+  "python": {
+    "version": "3.14.6",
+    "architecture": "AMD64",
+    "imports_passed": ["numpy", "h5py", "torch"]
+  },
+  "os_reported": "Windows-11-10.0.26300-SP0",
+  "powershell_version": "7.6.5",
+  "processor_reported": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+  "logical_cpus": 12,
+  "ram_bytes": null,
+  "ram_probe": "CIM_ACCESS_UNAVAILABLE",
+  "disk": {
+    "volume": "C:",
+    "total_bytes": 370859663360,
+    "used_bytes": 349368668160,
+    "free_bytes": 21490995200,
+    "note": "Snapshot only; free space may change."
+  },
+  "package_metadata_versions": {
+    "numpy": "2.5.0",
+    "h5py": "3.16.0",
+    "torch": "2.14.1",
+    "matplotlib": "3.11.0",
+    "pandas": "3.0.3"
+  },
+  "packages_not_installed": ["opencv-python", "opencv-python-headless", "torchvision", "pytest", "hdf5plugin", "torchmetrics", "pycocotools"],
+  "torch_runtime": {
+    "version": "2.14.1+cpu",
+    "cuda_build": null,
+    "cuda_available": false,
+    "cuda_device_count": 0
+  },
+  "physical_gpu_probe": "CIM_ACCESS_UNAVAILABLE",
+  "nvidia_smi": "not_found",
+  "hdf5": {"blosc_filter_id": 32001, "filter_available": false, "real_dsec_file_read": "NOT_RUN"},
+  "network": {
+    "terminal_head_dsec": "DNS_FAILURE",
+    "terminal_head_raw_github": "DNS_FAILURE",
+    "research_web_official_pages": "ACCESSIBLE",
+    "mod_drive_archive_inspection": "LOGIN_PAGE_ONLY",
+    "colab_connectivity": "NOT_VERIFIED"
+  },
+  "colab_gpu": "NOT_VERIFIED",
+  "raw_datasets_present": false,
+  "datasets_downloaded": false,
+  "dependencies_installed": false,
+  "pipeline_tests": "NOT_RUN"
+}

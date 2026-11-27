@@ -1,0 +1,3 @@
+﻿methode,resolution_entree,fenetre_observation_ms,modele_gpu_median_ms,modele_gpu_p95_ms,pipeline_gpu_median_ms,pipeline_gpu_p95_ms,fenetre_plus_pipeline_median_estime_ms,gpu,batch,split_mesure,source_resume
+SSDLite320 MobileNetV3,320x320,10.0,15.3325295,23.039986699999996,63.100294500000004,109.94681594999999,73.1002945,Tesla T4,1,validation,results/metrics/colab_detection_latency/detection_latency_t4_gpu/latency_summary.csv
+Faster R-CNN MobileNetV3-FPN,640x480,10.0,22.930711000000002,26.519570999999996,71.2813955,91.6701508,81.2813955,Tesla T4,1,validation,results/metrics/colab_detection_latency/detection_latency_t4_gpu/latency_summary.csv
